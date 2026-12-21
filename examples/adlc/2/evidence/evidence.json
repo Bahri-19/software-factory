@@ -1,0 +1,38 @@
+[
+  {
+    "rid": "R1",
+    "file": "adlc/2/evidence/R1.png",
+    "ok": true,
+    "error": null
+  },
+  {
+    "rid": "R2",
+    "file": "adlc/2/evidence/R2.png",
+    "ok": true,
+    "error": null
+  },
+  {
+    "rid": "R3",
+    "file": "adlc/2/evidence/R3.png",
+    "ok": true,
+    "error": null
+  },
+  {
+    "rid": "R4",
+    "file": "adlc/2/evidence/R4.png",
+    "ok": true,
+    "error": null
+  },
+  {
+    "rid": "R5",
+    "file": "adlc/2/evidence/R5.png",
+    "ok": true,
+    "error": null
+  },
+  {
+    "rid": "R6",
+    "file": "adlc/2/evidence/R6.png",
+    "ok": true,
+    "error": null
+  }
+]

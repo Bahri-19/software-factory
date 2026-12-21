@@ -1,0 +1,42 @@
+{
+  "anticheat_findings": [],
+  "bandit_high": 0,
+  "bandit_medium": 0,
+  "coverage": 88.2,
+  "evidence": [
+    "adlc/2/evidence/R1.png",
+    "adlc/2/evidence/R2.png",
+    "adlc/2/evidence/R3.png",
+    "adlc/2/evidence/R4.png",
+    "adlc/2/evidence/R5.png",
+    "adlc/2/evidence/R6.png"
+  ],
+  "hard_failures": [],
+  "holdout": {
+    "failed": [],
+    "passed": 14,
+    "total": 14
+  },
+  "holdout_gap": 0.0,
+  "judge": {
+    "model": "claude-opus-5-5",
+    "satisfaction": 1.0,
+    "verdict": "approve"
+  },
+  "mutants": {
+    "killed": 29,
+    "survived": 11,
+    "timeout": 0
+  },
+  "mutation_score": 0.725,
+  "package": "careconsole",
+  "pipeline": 27,
+  "secrets": 0,
+  "ticket": 2,
+  "visible": {
+    "failed": [],
+    "passed": 12,
+    "total": 12
+  },
+  "warnings": []
+}

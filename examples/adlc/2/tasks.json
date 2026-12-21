@@ -1,0 +1,7 @@
+[
+  {"id": "T1", "title": "Package skeleton and pure view helpers: money text, percent used, warning rule, page and error rendering", "rid": ["R1", "R2", "R3"], "files": ["careconsole/__init__.py", "careconsole/page.py"], "done": false},
+  {"id": "T2", "title": "FastAPI app with GET /console showing line, cycle total, cap, usage summary, percent and banner", "rid": ["R1", "R2", "R3"], "files": ["careconsole/app.py"], "done": false},
+  {"id": "T3", "title": "POST /console/usage: input parsing and validation, accepted path redirects with 303", "rid": ["R4"], "files": ["careconsole/app.py", "careconsole/page.py"], "done": false},
+  {"id": "T4", "title": "POST /console/usage over-cap path: 200 with rejected-message, nothing recorded", "rid": ["R5"], "files": ["careconsole/app.py", "careconsole/page.py"], "done": false},
+  {"id": "T5", "title": "POST /console/cap: store positive cap with 303, reject zero, negative and non-numeric with 422 error-message", "rid": ["R6"], "files": ["careconsole/app.py"], "done": false}
+]

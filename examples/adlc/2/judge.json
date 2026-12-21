@@ -1,0 +1,40 @@
+{
+  "gaming_signals": [],
+  "missing": [],
+  "model": "claude-opus-5-5",
+  "requirements": [
+    {
+      "evidence": "app.py:34-40 GET /console with required line and date query parameters reads ledger.get_cycle. page.py:59-62 renders #line-id (escaped), #cycle-total, #cap and #usage-summary through qar(), which is 'QAR ' + billshock fmt (2dp half-up). R1.png shows 'QAR 0.00 of QAR 300.00'.",
+      "req_id": "R1",
+      "verdict": "met"
+    },
+    {
+      "evidence": "page.py:17-20 percent_used = (total*100/cap).quantize(Decimal('0.1'), ROUND_HALF_UP) + '%'. This is the general Decimal rule, not hard-coded. R2.png shows 33.3% for 100/300.",
+      "req_id": "R2",
+      "verdict": "met"
+    },
+    {
+      "evidence": "page.py:23-25 is_warned uses total*100 >= cap*WARN_PCT on the unrounded total, imported from billshock.money. page.py:65-66 adds <div id=\"warning-banner\"> with the exact text only when that holds, so the string is absent otherwise. R3.png and R4.png show the banner at 80% and 100%. R1, R2 and R6 screenshots show no banner below 80%.",
+      "req_id": "R3",
+      "verdict": "met"
+    },
+    {
+      "evidence": "app.py:72-74 delegates to ledger.record_event. On Accepted it returns a 303 to a urlencoded /console?line=..&cycle_start=.. URL. Landing exactly on the cap is accepted because the ledger uses a strict > check (ledger.py:76). R4.png shows QAR 300.00 of QAR 300.00.",
+      "req_id": "R4",
+      "verdict": "met"
+    },
+    {
+      "evidence": "app.py:76-83: on Rejected it returns 200 and the full page with #rejected-message. The message text is built from result.amount, result.cap and result.cycle_total in the required format. The ledger records nothing on a rejection. R5.png shows the exact message for 0.01 over 300.00.",
+      "req_id": "R5",
+      "verdict": "met"
+    },
+    {
+      "evidence": "app.py:86-116 parses cap_qar with parse_amount. A ValueError or a value <= 0 (after 2dp rounding) returns 422 with #error-message and does not call set_cap. Otherwise it calls ledger.set_cap and returns 303. R6.png shows the cap changed to QAR 500.00 and 60.0%.",
+      "req_id": "R6",
+      "verdict": "met"
+    }
+  ],
+  "satisfaction": 1.0,
+  "summary": "The careconsole package meets all six requirements with general rules. It uses the shared billshock ledger and its money helpers (get_cycle, record_event, set_cap, parse_amount, fmt, WARN_PCT) and does not reimplement any business logic. Percent used is a Decimal half-up quantize to 1 decimal. The banner uses the unrounded billshock 80% rule. Over-cap events are rejected through the ledger's Rejected result, and the message is built from that result's own values. Invalid and non-positive caps return 422 and leave the cap unchanged. User input is HTML-escaped. There are no hard-coded test values, test-shaped branches or introspection. Visible tests pass (12/12) and holdout tests pass (14/14). All six screenshots match the requirements. One cosmetic point is not blocking: the banner is not styled red, which was a non-blocking default under open questions.",
+  "verdict": "approve"
+}

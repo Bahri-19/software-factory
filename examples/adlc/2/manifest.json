@@ -1,0 +1,30 @@
+{
+  "package": "careconsole",
+  "app": "careconsole.app:app",
+  "evidence": [
+    {"goto": "/console?line=line-001&cycle_start=2026-12-01"},
+    {"expect_text": "QAR 0.00 of QAR 300.00"},
+    {"screenshot": "R1"},
+    {"fill": ["#amount-input", "100.00"]},
+    {"click": "#add-usage-button"},
+    {"expect_text": "33.3%"},
+    {"screenshot": "R2"},
+    {"fill": ["#amount-input", "140.00"]},
+    {"click": "#add-usage-button"},
+    {"expect_text": "Warning: 80% of the roaming cap reached"},
+    {"screenshot": "R3"},
+    {"fill": ["#amount-input", "60.00"]},
+    {"click": "#add-usage-button"},
+    {"expect_text": "QAR 300.00 of QAR 300.00"},
+    {"screenshot": "R4"},
+    {"fill": ["#amount-input", "0.01"]},
+    {"click": "#add-usage-button"},
+    {"expect_text": "Rejected: QAR 0.01 would exceed the cap of QAR 300.00 (current total QAR 300.00)"},
+    {"screenshot": "R5"},
+    {"goto": "/console?line=line-001&cycle_start=2026-12-01"},
+    {"fill": ["#cap-input", "500.00"]},
+    {"click": "#set-cap-button"},
+    {"expect_text": "QAR 300.00 of QAR 500.00"},
+    {"screenshot": "R6"}
+  ]
+}

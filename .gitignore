@@ -1,0 +1,14 @@
+.env
+*.env
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.playwright-mcp/
+.ticket/
+
+# local secrets and run output
+.env.*
+!.env.example
+public/
+*.log

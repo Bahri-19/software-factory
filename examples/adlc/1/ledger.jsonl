@@ -1,0 +1,7 @@
+{"at": "2026-12-06T11:18:27+00:00", "cost_usd": 0.0, "job": 41, "model": "", "pipeline": 14, "result": "pass", "seconds": 0.52, "stage": "pickup", "ticket": 1}
+{"at": "2026-12-06T11:18:33+00:00", "cost_usd": 0.0, "job": 42, "model": "", "pipeline": 14, "result": "skipped", "seconds": 0.64, "stage": "specs", "ticket": 1}
+{"at": "2026-12-06T11:18:39+00:00", "cost_usd": 0.0, "job": 43, "model": "", "pipeline": 14, "result": "skipped", "seconds": 0.18, "stage": "plan", "ticket": 1}
+{"at": "2026-12-06T11:18:42+00:00", "cost_usd": 0.0, "job": 44, "model": "", "pipeline": 14, "result": "skipped", "seconds": 0.24, "stage": "review", "ticket": 1}
+{"at": "2026-12-06T11:18:48+00:00", "cost_usd": 0.0, "job": 45, "model": "", "pipeline": 14, "result": "skipped", "seconds": 0.16, "stage": "build", "ticket": 1}
+{"at": "2026-12-06T11:18:52+00:00", "cost_usd": 0.0, "job": 46, "model": "", "pipeline": 14, "result": "pass", "seconds": 0.63, "stage": "test", "ticket": 1}
+{"at": "2026-12-06T11:18:55+00:00", "cost_usd": 0.0, "job": 47, "model": "", "pipeline": 14, "result": "pass", "seconds": 0.54, "stage": "change_request", "ticket": 1}

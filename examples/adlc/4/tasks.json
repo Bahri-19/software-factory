@@ -1,0 +1,9 @@
+[
+  {"id": "T1", "title": "Foundations: window constant, instant parsing, elapsed and remaining maths, amount parsing", "rid": ["R1", "R5"], "files": ["simguard/__init__.py", "simguard/timing.py", "simguard/money.py"], "done": false},
+  {"id": "T2", "title": "In-memory store: latest swap per line, permits, append-only audit list, one lock", "rid": ["R1", "R6", "R7"], "files": ["simguard/store.py"], "done": false},
+  {"id": "T3", "title": "Pure decision rules: window check, high-risk and low-risk actions, money threshold, seconds_remaining", "rid": ["R2", "R3", "R4", "R5"], "files": ["simguard/rules.py"], "done": false},
+  {"id": "T4", "title": "App skeleton and POST /lines/{line_id}/swaps returning 201 with window_ends_at", "rid": ["R1"], "files": ["simguard/app.py"], "done": false},
+  {"id": "T5", "title": "POST /lines/{line_id}/actions: validation, 200/423 with seconds_remaining, one audit record per decision", "rid": ["R2", "R3", "R4", "R5", "R7"], "files": ["simguard/app.py"], "done": false},
+  {"id": "T6", "title": "POST /lines/{line_id}/overrides: reason code check, permits, consumption on next blocked action", "rid": ["R6"], "files": ["simguard/app.py", "simguard/rules.py"], "done": false},
+  {"id": "T7", "title": "GET /lines/{line_id}/audit returning records in order, empty list for unknown line", "rid": ["R7"], "files": ["simguard/app.py"], "done": false}
+]

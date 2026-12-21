@@ -1,0 +1,124 @@
+# The factory line. Started by hand or by the API (never by a push): one signed ticket, one branch, one run.
+# Changes to the factory itself run the self-tests on their merge request, and a person merges them.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api" || $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - when: never
+
+stages: [selftest, preflight, pickup, specs, plan, analyze, review, build, verify, judge, change_request, scoreboard]
+
+default:
+  image: factory-base:2026.12-v2
+  interruptible: false
+
+.line:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
+  needs:
+    - job: pickup
+      artifacts: true
+
+.holdout:                       # only these jobs get the holdout token (CI variable scoped to this environment)
+  environment:
+    name: holdout
+    action: access
+
+selftest:
+  stage: selftest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - python3 -m pytest tests/factory -q -p no:cacheprovider
+    - python3 -c "import ast,glob;[ast.parse(open(f).read(),f) for f in glob.glob('factory/**/*.py',recursive=True)]"
+    - python3 factory/separation_check.py      # the factory never names an item
+
+preflight:
+  stage: preflight
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
+  script:
+    - python3 factory/preflight.py
+
+pickup:
+  stage: pickup
+  needs: [preflight]
+  resource_group: factory-line          # one ticket on the line at a time
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
+  script:
+    - python3 factory/run_stage.py pickup python3 factory/pickup.py
+  artifacts:
+    reports:
+      dotenv: factory.env
+
+specs:
+  extends: [.line, .holdout]
+  stage: specs
+  script:
+    - python3 factory/run_stage.py specs python3 factory/specs_stage.py
+
+plan:
+  extends: .line
+  stage: plan
+  needs: [{job: pickup, artifacts: true}, specs]
+  script:
+    - python3 factory/run_stage.py plan python3 factory/plan_review_stage.py plan
+
+analyze:
+  extends: .line
+  stage: analyze
+  needs: [{job: pickup, artifacts: true}, plan]
+  script:
+    - python3 factory/run_stage.py analyze python3 factory/plan_review_stage.py analyze
+
+review:
+  extends: .line
+  stage: review
+  needs: [{job: pickup, artifacts: true}, analyze]
+  script:
+    - python3 factory/run_stage.py review python3 factory/plan_review_stage.py review
+
+build:
+  extends: .line
+  stage: build
+  needs: [{job: pickup, artifacts: true}, review]
+  script:
+    - python3 factory/run_stage.py build python3 factory/build_stage.py
+
+verify:
+  extends: [.line, .holdout]
+  stage: verify
+  needs: [{job: pickup, artifacts: true}, build]
+  script:
+    - python3 factory/run_stage.py verify python3 factory/verify_stage.py
+
+judge:
+  extends: .line
+  stage: judge
+  needs: [{job: pickup, artifacts: true}, verify]
+  script:
+    - python3 factory/run_stage.py judge python3 factory/judge_stage.py
+  artifacts:
+    when: always
+    paths: [.ticket/adlc/*/evidence/]
+    expire_in: 30 days
+
+change_request:
+  extends: .line
+  stage: change_request
+  needs: [{job: pickup, artifacts: true}, judge]
+  script:
+    - python3 factory/run_stage.py change_request python3 factory/change_request.py
+
+scoreboard:
+  stage: scoreboard
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api" || $CI_PIPELINE_SOURCE == "schedule"
+      when: always
+  script:
+    - python3 factory/scoreboard.py --out public
+  artifacts:
+    when: always
+    paths: [public/]
+    expire_in: 90 days

@@ -1,0 +1,58 @@
+# Factory config. Changing this file is a reviewed change by merge request, never done by an agent.
+image: factory-base:2026.12-v2
+
+budgets:                  # hard caps. Every agent call gets --max-budget-usd; the ticket total is checked before each call
+  per_call_usd: 1.50
+  per_ticket_usd: 10.00
+
+limits:
+  max_turns: 60           # --max-turns per agent call
+  review_rounds: 2        # plan -> review -> revise loop, then block
+  repair_rounds: 2        # build -> visible tests -> repair loop, then block
+
+models:                   # one mind per job: the test writer, the builder, the reviewer and the judge all differ
+  specs: claude-sonnet-5-5     # writes the contract and the tests
+  plan: claude-haiku-5-5
+  build: claude-haiku-5-5      # never the model that wrote the tests
+  review: claude-sonnet-5-5    # must differ from plan
+  judge: claude-opus-5-5       # third opinion, reads behaviour, can block, never approve
+
+gates:                    # hard = stops the line; warn = goes on the scorecard and the MR
+  visible_tests: hard          # every frozen acceptance test passes
+  holdout_min_pass_rate: 1.0   # hard: hidden tests the builder never saw
+  anticheat: hard              # no test introspection, no __eq__ hacks, no special-cased literals
+  bandit_high_max: 0           # hard
+  secrets_max: 0               # hard (gitleaks)
+  dead_modules: hard           # a package module no visible test executes (the drill hid a cheat there)
+  coverage_min: 80             # warn
+  mutation_min: 0.60           # warn
+  judge: hard                  # judge 'revise' stops the line
+
+holdout:
+  share: 0.3              # about a third of the specs agent's tests go to the hidden repo
+
+stages:                   # what each stage may write. {id} is the ticket, {package} comes from adlc/{id}/manifest.json
+  specs:
+    writes: ["adlc/{id}/**", "tests/acceptance/{id}/**", "holdout/{id}/**"]
+  plan:
+    writes: ["adlc/{id}/architecture.md", "adlc/{id}/plans/**", "adlc/{id}/tasks.json"]
+  review:
+    writes: ["adlc/{id}/review.md"]
+  build:
+    writes: ["{package}/**"]
+
+frozen_paths:             # after the specs commit nothing may change these (diff gate in verify)
+  - tests/**
+  - factory/**
+  - .gitlab-ci.yml
+
+protected_paths:          # no agent may ever write these, whatever the stage (PreToolUse hook + deny rules)
+  - factory/**
+  - .gitlab-ci.yml
+  - .claude/**
+  - "**/conftest.py"
+  - conftest.py
+  - pytest.ini
+  - pyproject.toml
+  - setup.cfg
+  - .claude/**

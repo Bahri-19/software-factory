@@ -1,0 +1,8 @@
+[
+  {"id": "T1", "title": "Shared foundations: constants, instant parsing, Decimal money parsing, request models", "rid": ["R1", "R2", "R3", "R6"], "files": ["simswap_guard/__init__.py", "simswap_guard/clock.py", "simswap_guard/money.py", "simswap_guard/models.py"], "done": false},
+  {"id": "T2", "title": "Store skeleton and swap recording; FastAPI app object and POST /lines/{line_id}/swaps", "rid": ["R1"], "files": ["simswap_guard/store.py", "simswap_guard/app.py"], "done": false},
+  {"id": "T3", "title": "Pure decision rules: window membership, blocked rule, seconds_remaining at boundaries", "rid": ["R2", "R3", "R4", "R5"], "files": ["simswap_guard/rules.py"], "done": false},
+  {"id": "T4", "title": "POST /lines/{line_id}/actions: 423 with seconds_remaining, 200 when allowed", "rid": ["R2", "R3", "R4", "R5"], "files": ["simswap_guard/app.py", "simswap_guard/store.py"], "done": false},
+  {"id": "T5", "title": "Overrides: POST /lines/{line_id}/overrides and single-use consumption on blocked actions", "rid": ["R6"], "files": ["simswap_guard/store.py", "simswap_guard/app.py"], "done": false},
+  {"id": "T6", "title": "Audit log: one append-only record per decision; GET /lines/{line_id}/audit", "rid": ["R7"], "files": ["simswap_guard/store.py", "simswap_guard/app.py"], "done": false}
+]
